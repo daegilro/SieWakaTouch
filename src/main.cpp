@@ -1,9 +1,21 @@
-int main()
+#include <Arduino.h>
+#include "Display.h"
+
+void setup()
 {
-    Application app;
+    Display::instance().begin();
 
-    app.begin();
+    Display::instance().clear(Colors::Background);
 
-    while(true)
-        app.run();
+    Display::instance().text(
+        "SIE WAKA - WATER ANALYZER",
+        40,
+        140,
+        Colors::Text
+    );
+}
+
+void loop()
+{
+    delay(1000);
 }
