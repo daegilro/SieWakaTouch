@@ -122,15 +122,11 @@ void Button::draw()
 
 bool Button::press(int x,int y)
 {
-    Serial.printf("Button press (%d,%d)\n", x, y);
-
     if (!_enabled)
         return false;
 
     if (!contains(x,y))
         return false;
-
-    Serial.println("Dentro del boton");
 
     _pressed = true;
 

@@ -31,10 +31,6 @@ void setup()
 
     bool ok = lcd.getTouch(&x, &y);
 
-    Serial.printf("Touch init = %d\n", ok);
-    Serial.printf("TFT size: %d x %d\n",
-              Display::instance().lcd().width(),
-              Display::instance().lcd().height());
     delay(5000);
 
 }
@@ -46,12 +42,6 @@ void loop()
 
     if (Touch::instance().read(event))
     {
-        Serial.printf(
-            "MAIN -> Evento=%d  X=%d  Y=%d\n",
-            (int)event.type,
-            event.x,
-            event.y);
-
         ScreenManager::instance().touch(event);
     }
 

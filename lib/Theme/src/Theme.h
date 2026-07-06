@@ -29,7 +29,7 @@ namespace Theme
     // Buttons
     //-------------------------------------------------
 
-    constexpr int ButtonWidth  = 200;
+    constexpr int ButtonWidth  = 284;
 
     constexpr int ButtonHeight = 34;
 

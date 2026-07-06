@@ -92,10 +92,6 @@ void MainMenuScreen::update()
 
 void MainMenuScreen::onTouch(const TouchEvent& event)
 {
-    Serial.printf(
-    "Touch recibido -> X=%d  Y=%d\n",
-    event.x,
-    event.y);
 
     switch(event.type)
     {
