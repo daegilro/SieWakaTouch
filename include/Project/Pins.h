@@ -20,13 +20,13 @@ namespace Pins
     //=========================
     // TOUCH XPT2046
     //=========================
-    static constexpr gpio_num_t TOUCH_CS  = GPIO_NUM_21;
+    static constexpr gpio_num_t TOUCH_CS  = GPIO_NUM_5;
     static constexpr gpio_num_t TOUCH_IRQ = GPIO_NUM_22;
 
     //=========================
     // MicroSD
     //=========================
-    static constexpr gpio_num_t SD_CS = GPIO_NUM_5;
+    static constexpr gpio_num_t SD_CS = GPIO_NUM_21;
 
     //=========================
     // OneWire DS18B20

@@ -95,7 +95,7 @@ public:
             cfg.y_min = 200;
             cfg.y_max = 3800;
 
-            cfg.pin_int = Pins::TOUCH_IRQ;
+            cfg.pin_int = -1;
             cfg.bus_shared = true;
 
             cfg.offset_rotation = 0;
@@ -110,6 +110,7 @@ public:
 
             _touch.config(cfg);
             _panel.setTouch(&_touch);
+            Serial.println("Touch configurado");
         }
 
         // =========================
