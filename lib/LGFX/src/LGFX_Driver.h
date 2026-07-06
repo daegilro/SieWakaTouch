@@ -90,10 +90,10 @@ public:
         {
             auto cfg = _touch.config();
 
-            cfg.x_min = 200;
-            cfg.x_max = 3800;
-            cfg.y_min = 200;
-            cfg.y_max = 3800;
+            cfg.x_min = 0;
+            cfg.x_max = 4095;
+            cfg.y_min = 0;
+            cfg.y_max = 4095;
 
             cfg.pin_int = -1;
             cfg.bus_shared = true;

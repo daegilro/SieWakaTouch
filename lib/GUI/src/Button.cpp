@@ -47,29 +47,6 @@ void Button::setText(const char* text)
     _text = text;
 }
 
-void Button::setEnabled(bool enabled)
-{
-    if (_enabled == enabled)
-        return;
-
-    _enabled = enabled;
-
-    draw();
-}
-
-bool Button::isEnabled() const
-{
-    return _enabled;
-}
-
-bool Button::contains(int x, int y) const
-{
-    return (x >= _x &&
-            x < (_x + _w) &&
-            y >= _y &&
-            y < (_y + _h));
-}
-
 void Button::draw()
 {
     auto& display = Display::instance();

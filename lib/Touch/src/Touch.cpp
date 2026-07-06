@@ -48,7 +48,7 @@ bool Touch::read(TouchEvent& event)
         event.type = TouchEventType::Press;
 
         event.x = x;
-        event.y = y;
+        event.y = (Display::instance().height() - 1) - y;
 
         return true;
     }
@@ -62,7 +62,7 @@ bool Touch::read(TouchEvent& event)
         event.type = TouchEventType::Move;
 
         event.x = x;
-        event.y = y;
+        event.y = (Display::instance().height() - 1) - y;
 
         _lastX = x;
         _lastY = y;
@@ -78,9 +78,14 @@ bool Touch::read(TouchEvent& event)
 
     event.x = _lastX;
 
-    event.y = _lastY;
+    event.y = (Display::instance().height() - 1) - _lastY;
 
     _lastPressed = false;
 
     return true;
+}
+
+bool Touch::readRaw(uint16_t& x, uint16_t& y)
+{
+    return Display::instance().lcd().getTouch(&x, &y);
 }

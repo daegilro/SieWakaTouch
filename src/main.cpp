@@ -42,8 +42,16 @@ void setup()
 
 void loop()
 {
-   TouchEvent event;
-   if (Touch::instance().read(event)){
+    TouchEvent event;
+
+    if (Touch::instance().read(event))
+    {
+        Serial.printf(
+            "MAIN -> Evento=%d  X=%d  Y=%d\n",
+            (int)event.type,
+            event.x,
+            event.y);
+
         ScreenManager::instance().touch(event);
     }
 

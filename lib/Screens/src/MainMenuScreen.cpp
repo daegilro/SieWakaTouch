@@ -5,6 +5,10 @@
 #include "Project/Colors.h"
 
 MainMenuScreen::MainMenuScreen()
+{    
+}
+
+void MainMenuScreen::onEnter()
 {
     constexpr int numButtons = 4;
 
@@ -12,56 +16,30 @@ MainMenuScreen::MainMenuScreen()
     const int w = Theme::ButtonWidth;
     const int h = Theme::ButtonHeight;
 
-    // Espacio reservado para la barra de estado y el título
     const int topArea = 58;
 
-    // Altura ocupada por todos los botones
     const int totalHeight =
         (numButtons * h) +
         ((numButtons - 1) * Theme::WidgetSpacing);
 
-    // Centrado vertical
     int y =
         topArea +
         (Theme::ScreenHeight - topArea - totalHeight) / 2;
 
-    //----------------------------------------
-    // Lectura rápida
-    //----------------------------------------
-
     btnQuickRead.setBounds(x, y, w, h);
     btnQuickRead.setText("LECTURA RAPIDA");
-
     y += h + Theme::WidgetSpacing;
-
-    //----------------------------------------
-    // Conectarse
-    //----------------------------------------
 
     btnConnect.setBounds(x, y, w, h);
     btnConnect.setText("CONECTARSE");
-
     y += h + Theme::WidgetSpacing;
-
-    //----------------------------------------
-    // Configuración
-    //----------------------------------------
 
     btnSettings.setBounds(x, y, w, h);
     btnSettings.setText("CONFIGURACION");
-
     y += h + Theme::WidgetSpacing;
-
-    //----------------------------------------
-    // Apagar
-    //----------------------------------------
 
     btnShutdown.setBounds(x, y, w, h);
     btnShutdown.setText("APAGAR");
-}
-
-void MainMenuScreen::onEnter()
-{
 }
 
 void MainMenuScreen::draw()
@@ -114,7 +92,11 @@ void MainMenuScreen::update()
 
 void MainMenuScreen::onTouch(const TouchEvent& event)
 {
-        
+    Serial.printf(
+    "Touch recibido -> X=%d  Y=%d\n",
+    event.x,
+    event.y);
+
     switch(event.type)
     {
         case TouchEventType::Press:

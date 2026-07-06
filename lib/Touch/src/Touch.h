@@ -1,5 +1,6 @@
 #pragma once
 
+#include <stdint.h>
 #include "TouchEvent.h"
 
 class Touch
@@ -10,7 +11,11 @@ public:
 
     bool begin();
 
+    bool readRaw(uint16_t& x, uint16_t& y);
+
     bool read(TouchEvent& event);
+
+    
 
 private:
 

@@ -28,12 +28,6 @@ public:
 
     void setText(const char* text);
 
-    void setEnabled(bool enabled);
-
-    bool isEnabled() const;
-
-    bool contains(int x, int y) const override;
-
     void draw() override;
     
     bool press(int x, int y);
@@ -46,7 +40,6 @@ private:
 
     String _text;
 
-    bool _enabled = true;
     bool _pressed = false;
 
 };

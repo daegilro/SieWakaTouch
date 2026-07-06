@@ -13,23 +13,13 @@ Display& Display::instance()
 bool Display::begin()
 {
 
-    Serial.println("Antes de init");
-
     _lcd.init();
 
-    Serial.println("Despues de init");
-    
-    Serial.printf("Antes Rotation: %d x %d\n", _lcd.width(), _lcd.height());
 
     _lcd.setRotation(1);
 
-    Serial.printf("Despues Rotation: %d x %d\n", _lcd.width(), _lcd.height());
 
     clear();
-
-    Serial.printf("Despues Clear: %d x %d\n", _lcd.width(), _lcd.height());
-
-
 
     return true;
 }
